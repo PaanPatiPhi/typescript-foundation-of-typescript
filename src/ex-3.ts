@@ -94,6 +94,38 @@ const ordersSample = [
 ];
 
 //Start Coding Here
+type OrderStatus ="pending" | "shipped" | "delivered" | "cancelled"
+
+interface Order {
+  orderId: string;
+  status: OrderStatus;
+  productName: string;
+  price: number;
+  quantity:number;
+  discount?: number;
+}
+
+/*function totalByStatusWithDiscount (orders: Order[], targetStatus: OrderStatus): number{
+  let total = 0;
+  for (let order of orders){
+  if (order.status === targetStatus){
+      total += (order.price * order.quantity) - (order.discount ?? 0);
+    }
+  }
+  return total
+}*/
+
+//ลอง ใช้ filter กับreduce
+
+function totalByStatusWithDiscount (orders: Order[], targetStatus: OrderStatus): number{
+  return orders.filter(order => order.status === targetStatus)
+  .reduce((total, order)=> 
+    total += (order.price * order.quantity) - (order.discount ?? 0), 
+  0
+)
+}
+
+let orders: Order[] = [...ordersSample]
 
 const totalShipped = totalByStatusWithDiscount(orders, "shipped");
 console.log("Total for shipped orders with discount:", totalShipped);
